@@ -30,7 +30,7 @@ export default async function Home() {
   const [posts, projects, experience] = await Promise.all([getPosts(5), getProjects({ featured: true }), getExperience()]);
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,600px)_1fr] lg:gap-20">
+    <div className="lg:grid lg:grid-cols-[minmax(0,600px)_minmax(0,440px)] lg:justify-between lg:gap-16">
       <div>
         <section>
           <h1 className="text-5xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">{site.name}</h1>
@@ -46,6 +46,12 @@ export default async function Home() {
           </ul>
         </section>
 
+        {posts.length > 0 && (
+          <Section title="Writing" more={{ href: "/blog", label: "All posts" }}>
+            <PostCards posts={posts} />
+          </Section>
+        )}
+
         {experience.length > 0 && (
           <Section title="Experience">
             <ExperienceList items={experience} />
@@ -58,11 +64,6 @@ export default async function Home() {
           </Section>
         )}
 
-        {posts.length > 0 && (
-          <Section title="Writing" more={{ href: "/blog", label: "All posts" }}>
-            <PostCards posts={posts} />
-          </Section>
-        )}
       </div>
 
       <aside className="hidden lg:block">

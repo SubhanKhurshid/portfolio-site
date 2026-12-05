@@ -6,6 +6,7 @@
   /* colours on body: with class-based dark mode, dark: styles only reach elements inside <html class="dark"> */
   html {
     @apply bg-white antialiased;
+    scrollbar-gutter: stable;
   }
   html.dark {
     @apply bg-zinc-950;
