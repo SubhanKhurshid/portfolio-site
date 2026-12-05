@@ -1,20 +1,23 @@
-import mongoose from 'mongoose';
+import mongoose from "mongoose";
 
-const MONGODB_URI = process.env.MONGODB_URI;
+type Cache = { conn: typeof mongoose | null; promise: Promise<typeof mongoose> | null };
+const g = globalThis as unknown as { mongoose?: Cache };
+const cached: Cache = (g.mongoose ??= { conn: null, promise: null }); // survives hot reloads and warm lambdas
 
-let cached = (global as any).mongoose || { conn: null, promise: null };
-
-export const connectToDatabase = async () => {
+export async function connectToDatabase() {
   if (cached.conn) return cached.conn;
-
-  if(!MONGODB_URI) throw new Error('MONGODB_URI is missing');
-
-  cached.promise = cached.promise || mongoose.connect(MONGODB_URI, {
-    dbName: 'portfolio-subhan',
+  const uri = process.env.MONGODB_URI;
+  if (!uri) throw new Error("MONGODB_URI is missing");
+  cached.promise ??= mongoose.connect(uri, {
+    dbName: process.env.MONGODB_DB ?? "portfolio-subhan",
     bufferCommands: false,
-  })
-
-  cached.conn = await cached.promise;
-
+    serverSelectionTimeoutMS: 8000, // fail fast to the error page instead of hanging 30 s
+  });
+  try {
+    cached.conn = await cached.promise;
+  } catch (e) {
+    cached.promise = null; // retry on the next request instead of failing forever
+    throw e;
+  }
   return cached.conn;
 }
