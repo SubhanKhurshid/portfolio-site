@@ -3,7 +3,6 @@ import { site } from "@/lib/site";
 import { getExperience, getPosts, getProjects } from "@/lib/content";
 import { ExperienceList, PostCards, ProjectCards } from "@/components/Cards";
 import { FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/Icons";
-import Landscape from "@/components/Landscape";
 
 export const dynamic = "force-dynamic";
 
@@ -30,8 +29,7 @@ export default async function Home() {
   const [posts, projects, experience] = await Promise.all([getPosts(5), getProjects({ featured: true }), getExperience()]);
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,600px)_minmax(0,440px)] lg:justify-between lg:gap-16">
-      <div>
+    <div>
         <section>
           <h1 className="text-5xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">{site.name}</h1>
           <p className="mt-3 text-xl italic text-zinc-500">{site.title}</p>
@@ -63,14 +61,6 @@ export default async function Home() {
             <ProjectCards projects={projects} />
           </Section>
         )}
-
-      </div>
-
-      <aside className="hidden lg:block">
-        <div className="sticky top-8 overflow-hidden rounded-2xl border border-zinc-200 shadow-sm dark:border-zinc-800">
-          <Landscape className="block h-[min(800px,calc(100vh-4rem))] w-full dark:brightness-[.85]" />
-        </div>
-      </aside>
     </div>
   );
 }
