@@ -15,8 +15,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const path = usePathname();
   const home = path === "/";
   return (
-    <div className={`mx-auto flex min-h-screen flex-col px-6 font-serif text-[17px] sm:px-10 ${home ? "max-w-6xl" : "max-w-2xl"}`}>
-      <header className={`flex items-center justify-between py-8 ${home ? "lg:max-w-[600px]" : ""}`}>
+    <div className={`mx-auto flex min-h-screen flex-col px-6 font-serif text-[17px] sm:px-10 max-w-7xl`}>
+      <header className={`flex items-center justify-between py-8 max-w-[600px]`}>
         {/* the home page already shows the name as its big heading */}
         <Link href="/" className={`whitespace-nowrap text-lg font-semibold tracking-tight text-zinc-900 transition-opacity hover:opacity-70 dark:text-zinc-100 ${home ? "invisible" : ""}`}>
           {site.name}
@@ -37,8 +37,8 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
           <span className="ml-1"><ThemeToggle /></span>
         </nav>
       </header>
-      <main className="flex-1 pb-20 pt-6 sm:pt-10">{children}</main>
-      <footer className={`flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 py-8 text-sm text-zinc-500 dark:border-zinc-800 ${home ? "lg:max-w-[600px]" : ""}`}>
+      <main className={`flex-1 pb-20 pt-6 sm:pt-10 ${home ? "" : "w-full max-w-[600px]"}`}>{children}</main>
+      <footer className={`flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 py-8 text-sm text-zinc-500 dark:border-zinc-800 max-w-[600px]`}>
         <span>© {new Date().getFullYear()} {site.name}</span>
         <div className="flex gap-5">
           <a href={site.links.github} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-zinc-900 dark:hover:text-zinc-100">GitHub</a>
