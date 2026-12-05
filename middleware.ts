@@ -1,19 +1,16 @@
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { SESSION_COOKIE, verifySession } from "@/lib/session";
 
-export function middleware(request: NextRequest) {
-  const adminToken = process.env.NEXT_PUBLIC_ADMIN_TOKEN;
-  const token = request.headers.get("Authorization");
-
-  if (token !== `Bearer ${adminToken}`) {
-    console.log("Unauthorized access attempt");
-    return NextResponse.redirect(new URL("/unauthorized", request.url));
+// First line of defence; admin pages, server actions and the upload route check the session again.
+export async function middleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  const signedIn = await verifySession(req.cookies.get(SESSION_COOKIE)?.value);
+  if (pathname === "/admin/login") {
+    return signedIn ? NextResponse.redirect(new URL("/admin", req.url)) : NextResponse.next();
   }
-
-  return NextResponse.next();
+  if (signedIn) return NextResponse.next();
+  if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  return NextResponse.redirect(new URL("/admin/login", req.url));
 }
 
-export const config = {
-  matcher: "/dashboard/:path*",
-  
-};
+export const config = { matcher: ["/admin/:path*", "/api/upload"] };

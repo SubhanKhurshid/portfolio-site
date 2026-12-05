@@ -1,10 +1,12 @@
-import withVideos from "next-videos";
-
 /** @type {import('next').NextConfig} */
-const nextConfig = withVideos({
-  images: {
-    domains: ["res.cloudinary.com"],
+const nextConfig = {
+  // old URLs keep working
+  async redirects() {
+    return [
+      { source: "/blogs", destination: "/blog", permanent: true },
+      { source: "/blogs/:id", destination: "/blog/:id", permanent: true },
+    ];
   },
-});
+};
 
 export default nextConfig;
